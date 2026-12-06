@@ -1,3 +1,4 @@
+
 /* =========================================================
    SARANGA NUWAN HATHURUSINGHE — PREMIUM EDITORIAL PORTFOLIO
    Design Language: Cinematic Editorial & Quantum Tech Blue
@@ -29,9 +30,9 @@
   --accent-glow:   rgba(0, 210, 255, 0.32);
   --accent-gradient: linear-gradient(135deg, #00d2ff 0%, #0070f3 100%);
 
-  --text:          #f0f4f8;       /* Clean cool white */
-  --text-muted:    #94a3b8;       /* Refined slate */
-  --text-dim:      #64748b;       /* Muted technical info */
+  --text:          #f0f4f8;
+  --text-muted:    #94a3b8;
+  --text-dim:      #64748b;
   --text-highlight: #ffffff;
 
   --font-display:  'Anton', -apple-system, sans-serif;
@@ -83,7 +84,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: 
+  background-image:
     radial-gradient(ellipse 90% 60% at 50% -10%, rgba(0, 210, 255, 0.08) 0%, transparent 60%),
     radial-gradient(ellipse 60% 40% at 85% 60%, rgba(0, 112, 243, 0.05) 0%, transparent 70%);
   pointer-events: none;
@@ -94,13 +95,16 @@ body::before {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--surface-3);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
@@ -117,7 +121,8 @@ a {
   transition: color var(--duration) var(--ease-smooth);
 }
 
-img, video {
+img,
+video {
   max-width: 100%;
   height: auto;
   display: block;
@@ -388,9 +393,11 @@ button {
 .nav-toggle.open span:nth-child(1) {
   transform: rotate(45deg) translate(5px, 6px);
 }
+
 .nav-toggle.open span:nth-child(2) {
   opacity: 0;
 }
+
 .nav-toggle.open span:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -6px);
 }
@@ -1826,7 +1833,8 @@ button {
   margin-bottom: 8px;
 }
 
-.form-input, .form-textarea {
+.form-input,
+.form-textarea {
   width: 100%;
   padding: 12px 16px;
   background: var(--surface-2);
@@ -1839,7 +1847,8 @@ button {
   transition: border-color var(--duration) var(--ease-smooth);
 }
 
-.form-input:focus, .form-textarea:focus {
+.form-input:focus,
+.form-textarea:focus {
   border-color: var(--accent);
 }
 
@@ -1980,23 +1989,29 @@ button {
     grid-template-columns: 1fr;
     gap: 50px;
   }
+
   .hero-portrait-wrap {
     order: -1;
     max-width: 320px;
     margin: 0 auto;
   }
+
   .about-grid {
     grid-template-columns: 1fr;
   }
+
   .skills-categories-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .cert-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .edu-grid {
     grid-template-columns: 1fr;
   }
+
   .contact-layout {
     grid-template-columns: 1fr;
   }
@@ -2006,6 +2021,7 @@ button {
   .navbar {
     padding: 0 16px;
   }
+
   .nav-links {
     position: fixed;
     top: 0;
@@ -2023,33 +2039,42 @@ button {
     transition: right 0.35s var(--ease-smooth);
     z-index: 999;
   }
+
   .nav-links.open {
     right: 0;
   }
+
   .nav-toggle {
     display: flex;
     z-index: 1000;
   }
+
   .hero-metrics-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
+
   .projects-grid {
     grid-template-columns: 1fr;
   }
+
   .about-focus-grid {
     grid-template-columns: 1fr;
   }
+
   .cert-grid {
     grid-template-columns: 1fr;
   }
+
   .skills-categories-grid {
     grid-template-columns: 1fr;
   }
+
   .projects-controls {
     flex-direction: column;
     align-items: stretch;
   }
+
   .search-box {
     width: 100%;
   }
@@ -2059,21 +2084,28 @@ button {
   .hero-headline {
     font-size: clamp(3rem, 14vw, 4.2rem);
   }
+
   .hero-ctas {
     flex-direction: column;
     width: 100%;
   }
-  .btn-primary, .btn-outline {
+
+  .btn-primary,
+  .btn-outline {
     width: 100%;
     justify-content: center;
   }
+
   .project-action-row {
     flex-direction: column;
   }
-  .btn-project-main, .btn-project-quick {
+
+  .btn-project-main,
+  .btn-project-quick {
     width: 100%;
     justify-content: center;
   }
+
   .footer-inner {
     flex-direction: column;
     text-align: center;
@@ -2082,14 +2114,434 @@ button {
 
 /* ─── PREFERS-REDUCED-MOTION ─── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .marquee-track {
     animation: none;
     overflow-x: auto;
+  }
+}
+
+
+/* =========================================================
+   DECEMBER 2026 REFINEMENTS
+   - Compact navigation and page width
+   - Smaller hero heading with larger 4:3 portrait
+   - Motion rebuild overlay and cursor system
+   ========================================================= */
+
+:root {
+  --container: 1180px;
+}
+
+/* Keep all main sections aligned to one consistent content width. */
+.container {
+  max-width: var(--container);
+}
+
+.nav-container {
+  gap: 18px;
+}
+
+.nav-brand {
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.nav-logo {
+  font-size: 1.55rem;
+  letter-spacing: 0.035em;
+}
+
+.nav-links {
+  gap: clamp(12px, 1.45vw, 21px);
+  white-space: nowrap;
+}
+
+.nav-links a {
+  font-size: 0.66rem;
+  letter-spacing: 0.085em;
+}
+
+.nav-actions {
+  flex-shrink: 0;
+  gap: 9px;
+}
+
+.btn-nav-motion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 11px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  transition: color var(--duration) var(--ease-smooth),
+              border-color var(--duration) var(--ease-smooth),
+              background var(--duration) var(--ease-smooth);
+}
+
+.btn-nav-motion:hover,
+.btn-nav-motion[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: rgba(0, 210, 255, 0.35);
+  background: var(--accent-muted);
+}
+
+.btn-nav-motion svg {
+  flex: 0 0 auto;
+}
+
+/* HERO: reduce the name significantly and give the portrait more space. */
+.hero-layout {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(30px, 3.6vw, 54px);
+  max-width: 1180px;
+  margin-inline: auto;
+  align-items: center;
+}
+
+.hero-intro-col {
+  min-width: 0;
+  max-width: 620px;
+}
+
+.hero-headline {
+  font-size: clamp(3.2rem, 4.55vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  margin-bottom: 20px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.hero-bio {
+  max-width: 600px;
+}
+
+.hero-portrait-wrap {
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  margin-inline: auto;
+}
+
+.portrait-frame {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
+  background: #06151c;
+}
+
+/* Remove legacy handwritten parenthetical captions, if any remain. */
+.hero-note,
+.section-handwritten {
+  display: none !important;
+}
+
+/* Slightly tighter section widths and header spacing. */
+.section-header {
+  max-width: 920px;
+}
+
+/* Motion overlay: content is animated in the real page underneath it. */
+.motion-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(7, 9, 14, 0.78);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: opacity 420ms ease;
+}
+
+.motion-overlay.is-visible {
+  opacity: 1;
+}
+
+.motion-boundary {
+  position: absolute;
+  inset: 0;
+  width: min(1180px, calc(100% - 36px));
+  margin-inline: auto;
+  border-left: 1px solid rgba(0, 210, 255, 0.055);
+  border-right: 1px solid rgba(0, 210, 255, 0.055);
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.motion-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 4vh, 36px);
+  transform: translateX(-50%);
+  width: min(900px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  padding: 16px 18px;
+  border: 1px solid rgba(0, 210, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(7, 9, 14, 0.9);
+  box-shadow: 0 14px 42px rgba(0,0,0,.36);
+  pointer-events: auto;
+}
+
+.motion-hud-copy {
+  min-width: 0;
+}
+
+.motion-hud-kicker {
+  display: block;
+  color: var(--accent);
+  font: 9px var(--font-mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.motion-hud-status {
+  display: block;
+  color: var(--text);
+  font: 11px var(--font-mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motion-progress-track {
+  width: 100%;
+  height: 3px;
+  margin-top: 11px;
+  background: rgba(255,255,255,.12);
+  overflow: hidden;
+}
+
+.motion-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transition: width 220ms ease;
+}
+
+.motion-hud-side {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.motion-counter {
+  color: var(--text-dim);
+  font: 10px var(--font-mono);
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.motion-stop {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 4px;
+  color: var(--text);
+  background: rgba(255,255,255,.05);
+  font: 10px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.motion-stop:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.motion-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3002;
+  width: 24px;
+  height: 30px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.65));
+  will-change: transform, opacity;
+}
+
+.motion-cursor svg {
+  display: block;
+  width: 24px;
+  height: 30px;
+}
+
+.motion-cursor-label {
+  position: absolute;
+  top: 25px;
+  left: 17px;
+  padding: 4px 7px;
+  color: #071018;
+  background: var(--cursor-color);
+  border-radius: 2px;
+  font: 8px var(--font-mono);
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+
+.motion-cursor-ring {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1px solid var(--cursor-color);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hide only the selected real page elements while the build is running. */
+.motion-pending {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  filter: blur(7px) !important;
+}
+
+.motion-built {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Tablet: maintain a two-column hero for as long as space permits. */
+@media (max-width: 1100px) and (min-width: 801px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+    gap: 28px;
+  }
+
+  .hero-headline {
+    font-size: clamp(3.15rem, 5.1vw, 4.25rem);
+  }
+
+  .hero-portrait-wrap,
+  .portrait-frame {
+    max-width: 470px;
+  }
+
+  .nav-links {
+    gap: 11px;
+  }
+
+  .nav-links a {
+    font-size: .6rem;
+    letter-spacing: .04em;
+  }
+
+  .nav-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .hero-portrait-wrap {
+    order: -1;
+    width: min(100%, 560px);
+    max-width: 560px;
+  }
+
+  .portrait-frame {
+    max-width: 560px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-intro-col {
+    max-width: 100%;
+  }
+
+  .hero-headline {
+    font-size: clamp(3rem, 10vw, 4.6rem);
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .btn-nav-motion {
+    padding-inline: 8px;
+    font-size: .62rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline {
+    font-size: clamp(2.55rem, 11.5vw, 3.5rem);
+    line-height: 1;
+  }
+
+  .portrait-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .motion-hud {
+    width: calc(100% - 24px);
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .motion-counter {
+    display: none;
+  }
+
+  .motion-hud-status {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-overlay,
+  .motion-cursor,
+  .motion-cursor-ring {
+    display: none !important;
   }
 }
