@@ -2,7 +2,7 @@
  * UNIVERSAL PREMIUM PORTFOLIO CONFIGURATION
  * Owner: Saranga Nuwan Hathurusinghe
  * Theme: Electric Tech Blue & Deep Obsidian
- * 
+ *
  * Central configuration file for all portfolio content, links, projects,
  * credentials, and appearance tokens.
  */
@@ -13,24 +13,29 @@ const SITE_CONFIG = {
 
   identity: {
     fullName: "Saranga Nuwan Hathurusinghe",
-    displayName: "Saranga Nuwan",
+    displayName: "SNH",
     initials: "SNH",
     profession: "Computational Mathematics Undergraduate & Data Analyst",
-    roleLine2: "Quantum Computing · Machine Learning · Motion Graphics · Quantitative Modeling",
+    roleLine2: "Quantum Computing · Deep Learning",
     university: "University of Colombo · Faculty of Science",
     degree: "BSc (Hons) Computational Mathematics (2023 - 2027)",
     location: "Colombo / Kandy, Sri Lanka",
-    availability: "Available for Research & Industry Roles",
-    statusBadge: "OPEN FOR COLLABORATIONS",
+    availability: "",
+    statusBadge: "",
     headline: "MATHEMATICAL LOGIC. CREATIVE PRECISION.",
-    intro: "Undergraduate at the University of Colombo pursuing a BSc (Hons) in Computational Mathematics, focusing on quantum algorithms, machine learning, and quantitative modeling. Bridging analytical mathematics with high-impact motion design and visual communication.",
+    intro: "Undergraduate at the University of Colombo pursuing a BSc (Hons) in Computational Mathematics. Currently learning about quantum computing and deep learning, while exploring data analysis and quantitative modeling.",
+
     about: {
       lead: "Hi, I'm Saranga — an undergraduate at the University of Colombo, Faculty of Science, pursuing a BSc (Hons) in Computational Mathematics.",
+
       paragraphs: [
-        "My primary academic focus is on quantum computing, with a dedicated interest in quantum algorithms, structured circulant matrices, and their potential to overcome classical computational bottlenecks.",
+        "I am currently studying quantum computing, with an interest in quantum algorithms and structured circulant matrices. I am exploring how these topics connect with computational problems.",
+
         "In parallel, I immerse myself in data modeling, pattern recognition, and predictive machine learning. Beyond traditional coursework, I explore quantitative financial markets and algorithmic forex trading, analyzing price action dynamics, liquidity models, and data-driven strategies.",
+
         "On the creative front, I have served as a graphic designer and video editor with FOS Media (the official media unit of the Faculty of Science). I believe that mathematical rigor and visual storytelling are complementary — turning complex data structures into intuitive, compelling digital experiences."
       ],
+
       fosMedia: {
         unit: "FOS Media (Faculty of Science Media)",
         role: "Graphic Design · Video Editing · Motion Graphics",
@@ -38,26 +43,19 @@ const SITE_CONFIG = {
         tools: ["Photoshop", "After Effects", "Premiere Pro", "InDesign"]
       }
     },
+
     portrait: "me.webp",
     resume: "resume.pdf",
     favicon: "icons/logo.png"
   },
 
-  metrics: [
-    { value: "4+", label: "Core Disciplines", sub: "Quantum, ML, Quant Math, Motion" },
-    { value: "11", label: "Industry Credentials", sub: "DeepLearning.AI, Google, Microsoft" },
-    { value: "300K+", label: "Monte Carlo Samples", sub: "O(N) 3D Voxelization Engine" },
-    { value: "9,994", label: "Dataset Records Modeled", sub: "SQL & Multi-Page Power BI DAX" }
+
+  // Typewriter: only the two requested roles.
+  typewriterRoles: [
+    "Quantum Computing",
+    "Deep Learning"
   ],
 
-  typewriterRoles: [
-    "Quantum Computing & Matrix Algorithms",
-    "Data Analytics & Power BI Modeling",
-    "Deep Learning & Survival Prognosis",
-    "Monte Carlo 3D Simulation",
-    "Cinematic Motion Graphics & Video Editing",
-    "Quantitative Forex Modeling"
-  ],
 
   contact: {
     email: "2022s19398@stu.cmb.ac.lk",
@@ -71,7 +69,11 @@ const SITE_CONFIG = {
     whatsapp: "+94761981426"
   },
 
+
+  // ─── PROJECTS ────────────────────────────────────────────
+
   projects: [
+
     {
       id: "project-01",
       number: "01",
@@ -79,20 +81,36 @@ const SITE_CONFIG = {
       category: "data-ai",
       categoryLabel: "Data & Analytics",
       year: "2024",
+
       summary: "Multi-page interactive Power BI dashboard analyzing 9,994 transactions with SQL data cleansing, advanced DAX modeling, regional profitability mapping, and customer cohort analytics.",
+
       description: "Cleaned and transformed 9,994 transaction rows using SQL scripts, architected a star-schema relational model, engineered dynamic DAX measures for YTD/MTD metrics, and visualized executive KPIs, shipping modes, discount elasticity, and regional performance trends.",
+
       role: "Lead Data Analyst & BI Developer",
-      tools: ["SQL", "Power BI", "DAX", "Data Modeling", "ETL"],
+
+      tools: [
+        "SQL",
+        "Power BI",
+        "DAX",
+        "Data Modeling",
+        "ETL"
+      ],
+
       coverImage: "projects/ppp1.webp",
       detailUrl: "p1/project1.html",
       metrics: "9,994 Rows · 4 Analytical Pages · 20+ DAX Measures",
       featured: true,
+
       caseStudy: {
         challenge: "Superstore management needed actionable intelligence from messy transactional records to determine why certain regional territories were operating at steep losses despite high gross revenues.",
+
         solution: "Engineered SQL cleaning procedures to sanitize null values and data types, followed by Power BI star-schema design with dynamic DAX calculations for profit ratios, shipping latency, and discount impact.",
+
         results: "Identified that aggressive discounting (>20%) in specific sub-categories was eroding margins by up to 34%, providing clear thresholds for regional sales managers."
       }
     },
+
+
     {
       id: "project-02",
       number: "02",
@@ -100,20 +118,36 @@ const SITE_CONFIG = {
       category: "comp-math",
       categoryLabel: "Computational Math",
       year: "2024",
+
       summary: "Computational physics simulation applying Monte Carlo numerical integration, custom MRG random generators, Ray Casting, and 3D Voxelization to calculate centers of mass at O(N) complexity.",
+
       description: "A collaborative 3-member research project for the Random Number Theory course. We engineered a custom Multiple Recursive Generator (MRG), contrasted traditional Ray-Casting against 3D Voxelization algorithms, and achieved near-exact center of mass coordinates using 300,000 sample points with O(N) algorithmic efficiency.",
+
       role: "Algorithm Designer & Python Programmer",
-      tools: ["Python", "NumPy", "Trimesh", "Tkinter", "Monte Carlo"],
+
+      tools: [
+        "Python",
+        "NumPy",
+        "Trimesh",
+        "Tkinter",
+        "Monte Carlo"
+      ],
+
       coverImage: "projects/ppp2.jpg",
       detailUrl: "p2/project2.html",
       metrics: "300K Samples · O(N) Complexity · Custom MRG RNG",
       featured: true,
+
       caseStudy: {
         challenge: "Determining center of mass for irregular non-convex 3D polyhedra analytically is intractable. Conventional boundary ray casting has high computational overhead (O(N·F) where F is polygon face count).",
+
         solution: "Implemented uniform stochastic sampling with a verified MRG generator and built a spatial voxelization grid that classifies interior points in O(1) per sample, achieving overall O(N) scaling.",
+
         results: "Achieved less than 0.28% relative error compared to analytical ground truth on complex geometric meshes with a 4.8x runtime speedup over naive ray casting."
       }
     },
+
+
     {
       id: "project-03",
       number: "03",
@@ -121,20 +155,36 @@ const SITE_CONFIG = {
       category: "motion-creative",
       categoryLabel: "Motion & Creative",
       year: "2024",
+
       summary: "Commercial motion design portfolio featuring kinetic typography, Video Copilot Saber neon visual effects, 3D card flips, circular countdown HUDs, and cinematic monochrome narrative storytelling.",
+
       description: "Five comprehensive motion graphics productions: Nike brand kinetic typography ads, high-energy neon circuit line animations utilizing Video Copilot Saber, a dual glow-ring broadcast countdown timer, a food commercial with 3D product transitions, and an editorial black & white cinematic sequence.",
+
       role: "Motion Designer & Video Editor",
-      tools: ["After Effects", "Saber Plugin", "Premiere Pro", "Photoshop", "Sound Design"],
+
+      tools: [
+        "After Effects",
+        "Saber Plugin",
+        "Premiere Pro",
+        "Photoshop",
+        "Sound Design"
+      ],
+
       coverImage: "projects/ppp3.jpg",
       detailUrl: "p3/project3.html",
       metrics: "5 Commercial Productions · Custom VFX · 60fps Broadcast",
       featured: true,
+
       caseStudy: {
         challenge: "Produce broadcast-ready commercial motion pieces balancing high visual tempo, kinetic pacing, and crisp brand messaging without visual clutter.",
+
         solution: "Leveraged Video Copilot Saber for dynamic energy discharge paths, procedural easing curves, multi-plane 3D camera sweeps in After Effects, and tight audio-reactive cut rhythms.",
+
         results: "Delivered 5 polished video spots featured across university media channels and client campaign tests."
       }
     },
+
+
     {
       id: "project-04",
       number: "04",
@@ -142,23 +192,43 @@ const SITE_CONFIG = {
       category: "data-ai",
       categoryLabel: "Data & AI",
       year: "2024",
+
       summary: "End-to-end clinical survival prediction system combining 3D CT imaging features from pretrained MedicalNet encoders, PyRadiomics tumor descriptors, and clinical metrics with Cox models.",
+
       description: "A 6-member scientific computing machine learning research project. We integrated 3D CT scan latent embeddings (extracted via MedicalNet ResNet-10), PyRadiomics tumor texture variables, and patient clinical records. We benchmarked late, intermediate, and multi-head attention fusion with Cox proportional hazards survival modeling, validated through 5-fold cross-validation, and deployed an interactive FastAPI + React prototype.",
+
       role: "ML Pipeline Architect & Data Modeler",
-      tools: ["Python", "PyTorch", "MedicalNet ResNet-10", "PyRadiomics", "FastAPI", "React"],
+
+      tools: [
+        "Python",
+        "PyTorch",
+        "MedicalNet ResNet-10",
+        "PyRadiomics",
+        "FastAPI",
+        "React"
+      ],
+
       coverImage: "projects/ppp4.jpg",
       detailUrl: "p4/project4.html",
       metrics: "3 Data Modalities · 5-Fold Cross-Val · React + FastAPI App",
       featured: true,
+
       caseStudy: {
         challenge: "Cancer prognosis models relying solely on clinical charts or 2D image slices miss critical spatial heterogeneity and non-linear risk interactions, leading to poor concordance indices.",
+
         solution: "Constructed a multimodal fusion architecture combining 3D volumetric embeddings from ResNet-10 with handcrafted radiomics features and clinical markers, trained under a Cox partial likelihood loss.",
+
         results: "Attention fusion demonstrated statistically significant concordance gains over single-modality baselines; presented as a research poster at the Faculty of Science."
       }
     }
+
   ],
 
+
+  // ─── SKILLS & TOOLS ──────────────────────────────────────
+
   skillsArsenal: {
+
     marquee: [
       { name: "Python", icon: "icons/python.png" },
       { name: "SQL", icon: "icons/sql.png" },
@@ -177,6 +247,7 @@ const SITE_CONFIG = {
       { name: "Premiere Pro", icon: "icons/premiere.png" },
       { name: "InDesign", icon: "icons/indesign.png" }
     ],
+
     categories: [
       {
         title: "Mathematics & Computation",
@@ -227,9 +298,14 @@ const SITE_CONFIG = {
         ]
       }
     ]
+
   },
 
+
+  // ─── CERTIFICATES ────────────────────────────────────────
+
   certificates: [
+
     {
       id: "cert-01",
       number: "01",
@@ -242,6 +318,7 @@ const SITE_CONFIG = {
       category: "ai-ml",
       tags: ["Supervised Learning", "Deep Learning", "Data Ethics"]
     },
+
     {
       id: "cert-02",
       number: "02",
@@ -254,6 +331,7 @@ const SITE_CONFIG = {
       category: "ai-ml",
       tags: ["Deep Learning", "TensorFlow", "Artificial Neural Networks"]
     },
+
     {
       id: "cert-03",
       number: "03",
@@ -266,6 +344,7 @@ const SITE_CONFIG = {
       category: "ai-ml",
       tags: ["Jupyter", "Scikit-Learn", "Predictive Modeling"]
     },
+
     {
       id: "cert-04",
       number: "04",
@@ -278,6 +357,7 @@ const SITE_CONFIG = {
       category: "data-analytics",
       tags: ["Problem Solving", "Analytical Thinking", "Dashboards"]
     },
+
     {
       id: "cert-05",
       number: "05",
@@ -290,6 +370,7 @@ const SITE_CONFIG = {
       category: "data-analytics",
       tags: ["Data Cleaning", "Data Analysis", "SQL Foundations"]
     },
+
     {
       id: "cert-06",
       number: "06",
@@ -302,6 +383,7 @@ const SITE_CONFIG = {
       category: "creative-media",
       tags: ["Search Engine Marketing", "Analytics", "Campaigns"]
     },
+
     {
       id: "cert-07",
       number: "07",
@@ -314,6 +396,7 @@ const SITE_CONFIG = {
       category: "systems-dev",
       tags: ["Network Security", "System Admin", "Infrastructure"]
     },
+
     {
       id: "cert-08",
       number: "08",
@@ -326,6 +409,7 @@ const SITE_CONFIG = {
       category: "data-analytics",
       tags: ["R Programming", "Statistical Analysis", "Data Science"]
     },
+
     {
       id: "cert-09",
       number: "09",
@@ -338,6 +422,7 @@ const SITE_CONFIG = {
       category: "data-analytics",
       tags: ["Advanced Formulas", "Pivot Tables", "Financial Modeling"]
     },
+
     {
       id: "cert-10",
       number: "10",
@@ -350,6 +435,7 @@ const SITE_CONFIG = {
       category: "creative-media",
       tags: ["Video Editing", "Color Grading", "Audio Sync"]
     },
+
     {
       id: "cert-11",
       number: "11",
@@ -362,9 +448,14 @@ const SITE_CONFIG = {
       category: "creative-media",
       tags: ["Pacing", "Narrative Cutting", "Advanced Motion"]
     }
+
   ],
 
+
+  // ─── EDUCATION ───────────────────────────────────────────
+
   education: [
+
     {
       id: "edu-01",
       institution: "University of Colombo",
@@ -374,13 +465,14 @@ const SITE_CONFIG = {
       period: "May 2023 - May 2027",
       location: "Colombo, Sri Lanka",
       logo: "education/uoc.png",
-      description: "Rigorous honors program integrating pure/applied mathematics, quantum algorithms, scientific computing, numerical analysis, data science, and mathematical statistics.",
+      description: "The honours programme includes pure and applied mathematics, numerical methods, statistics, data science, and computational subjects.",
       highlights: [
         "Quantum Algorithms Research Focus",
         "Scientific Computing with Machine Learning (AM 4087)",
         "Random Number Theory & Monte Carlo Simulations"
       ]
     },
+
     {
       id: "edu-02",
       institution: "Sri Rahula College Katugastota",
@@ -391,8 +483,12 @@ const SITE_CONFIG = {
       location: "Kandy, Sri Lanka",
       logo: "education/srck.png",
       description: "Intensive preparation in Combined Mathematics, Physics, and Chemistry, qualifying for direct faculty admission to the University of Colombo Faculty of Science.",
-      highlights: ["Physical Science Stream", "Strong mathematical and physics foundation"]
+      highlights: [
+        "Physical Science Stream",
+        "Strong mathematical and physics foundation"
+      ]
     },
+
     {
       id: "edu-03",
       institution: "Sri Rahula College Katugastota",
@@ -403,9 +499,16 @@ const SITE_CONFIG = {
       location: "Kandy, Sri Lanka",
       logo: "education/srck.png",
       description: "Foundational academic training with academic distinction in science, mathematics, and English.",
-      highlights: ["Distinction in Mathematics and Sciences", "Active participation in academic societies"]
+      highlights: [
+        "Distinction in Mathematics and Sciences",
+        "Active participation in academic societies"
+      ]
     }
+
   ],
+
+
+  // ─── APPEARANCE ──────────────────────────────────────────
 
   appearance: {
     style: "cinematic minimal, tech editorial, electric cyan & blue",
@@ -416,8 +519,8 @@ const SITE_CONFIG = {
     text: "#eef2f8",
     muted: "#94a3b8",
     dim: "#64748b",
-    accent: "#00d2ff", // signature electric cyan/blue
-    accent2: "#0070f3", // deep tech cobalt blue
+    accent: "#00d2ff",
+    accent2: "#0070f3",
     accentGlow: "rgba(0, 210, 255, 0.28)",
     border: "rgba(255, 255, 255, 0.08)",
     borderHover: "rgba(0, 210, 255, 0.45)",
@@ -426,11 +529,17 @@ const SITE_CONFIG = {
     accentFont: "'Caveat', cursive",
     monoFont: "'Space Mono', monospace"
   }
+
 };
 
-// Export for module systems or attach to window
+
+// Export for module systems or attach to window.
 if (typeof module !== "undefined" && module.exports) {
+
   module.exports = SITE_CONFIG;
+
 } else if (typeof window !== "undefined") {
+
   window.SITE_CONFIG = SITE_CONFIG;
+
 }
