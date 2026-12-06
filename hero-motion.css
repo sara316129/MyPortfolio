@@ -1,0 +1,538 @@
+
+/* =========================================================
+   HERO IMAGE & MOTION REBUILD — FINAL REFINEMENTS
+   ========================================================= */
+
+/* Keep the overall content aligned and prevent excessive page width. */
+:root {
+  --container: 1180px;
+}
+
+.container {
+  max-width: var(--container);
+}
+
+.nav-container {
+  gap: 16px;
+}
+
+.nav-brand {
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.nav-logo {
+  font-size: 1.55rem;
+  letter-spacing: 0.035em;
+}
+
+.nav-links {
+  gap: clamp(11px, 1.35vw, 20px);
+  white-space: nowrap;
+}
+
+.nav-links a {
+  font-size: 0.66rem;
+  letter-spacing: 0.075em;
+}
+
+.nav-actions {
+  flex-shrink: 0;
+  gap: 9px;
+}
+
+/* Motion button */
+.btn-nav-motion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  transition:
+    color var(--duration) var(--ease-smooth),
+    border-color var(--duration) var(--ease-smooth),
+    background var(--duration) var(--ease-smooth);
+}
+
+.btn-nav-motion:hover,
+.btn-nav-motion[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: rgba(0, 210, 255, 0.35);
+  background: var(--accent-muted);
+}
+
+.btn-nav-motion svg {
+  flex: 0 0 auto;
+}
+
+/* Hero: smaller name, more room for the actual landscape image. */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 22px;
+  max-width: 1100px;
+  margin-inline: auto;
+  align-items: center;
+}
+
+.hero-portrait-wrap {
+  grid-row: 1;
+}
+
+.hero-intro-col {
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  max-width: 920px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  justify-content: center;
+}
+
+.hero-typewriter-wrap {
+  justify-content: center;
+}
+
+.hero-headline {
+  font-size: clamp(3rem, 4.2vw, 4.35rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.hero-bio {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-metrics-grid {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-ctas {
+  justify-content: center;
+}
+
+/* Large 4:3 landscape image in the centre, without decoration. */
+.hero-portrait-wrap {
+  grid-row: 1;
+  width: 100%;
+  max-width: 760px;
+  justify-self: center;
+  align-self: center;
+  margin-inline: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 4 / 3;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.portrait-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+.portrait-frame:hover .portrait-img {
+  transform: none !important;
+}
+
+/* Remove the overlay caption and decorative frame completely. */
+.portrait-badge,
+.portrait-accent-border {
+  display: none !important;
+}
+
+/* Remove old handwritten parenthetical captions. */
+.hero-note,
+.section-handwritten {
+  display: none !important;
+}
+
+/* Keep sections visually consistent. */
+.section-header {
+  max-width: 920px;
+}
+
+/* Slightly smaller title on medium screens. */
+@media (max-width: 1250px) and (min-width: 1101px) {
+  .hero-headline {
+    font-size: clamp(3rem, 4.1vw, 3.9rem);
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 0.61rem;
+  }
+
+  .nav-badge {
+    display: none;
+  }
+}
+
+/* Tablet and mobile: stack the large 4:3 image above the text. */
+@media (max-width: 1100px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .hero-portrait-wrap,
+  .portrait-frame {
+    width: 100%;
+    max-width: 760px;
+  }
+
+  .hero-intro-col {
+    width: 100%;
+    max-width: 920px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hero-eyebrow,
+  .hero-typewriter-wrap,
+  .hero-ctas {
+    justify-content: center;
+  }
+
+  .hero-bio,
+  .hero-metrics-grid {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .btn-nav-motion {
+    padding-inline: 8px;
+    font-size: 0.62rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.8rem, 8.5vw, 4rem);
+    text-align: center;
+  }
+
+  .hero-portrait-wrap,
+  .portrait-frame {
+    max-width: 620px;
+  }
+
+  .hero-intro-col {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline {
+    font-size: clamp(2.45rem, 11vw, 3.35rem);
+    line-height: 1;
+  }
+
+  .portrait-frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* =========================================================
+   MOTION REBUILD
+   Reconstructs visible DOM elements as independent fragments.
+   The live page is hidden behind an opaque stage; no blur/dim
+   overlay is applied to the real content.
+   ========================================================= */
+
+body.motion-is-running {
+  overflow-x: hidden;
+}
+
+/* Hide the real page without removing its layout. */
+body.motion-is-running > :not(.motion-overlay) {
+  visibility: hidden !important;
+}
+
+.motion-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  isolation: isolate;
+  opacity: 0;
+  pointer-events: auto;
+  background-color: #07090e;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 42%, rgba(0,210,255,.08), transparent 52%);
+  background-size: 48px 48px, 48px 48px, auto;
+  transition: opacity 420ms ease;
+}
+
+.motion-overlay.is-visible {
+  opacity: 1;
+}
+
+.motion-boundary {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(1180px, calc(100% - 36px));
+  transform: translateX(-50%);
+  border-left: 1px solid rgba(0,210,255,.07);
+  border-right: 1px solid rgba(0,210,255,.07);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.motion-stage-label {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: min(1180px, calc(100% - 36px));
+  transform: translateX(-50%);
+  padding: 0 18px;
+  color: rgba(148,163,184,.68);
+  font: 9px var(--font-mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.motion-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 3.2vh, 30px);
+  transform: translateX(-50%);
+  width: min(780px, calc(100% - 36px));
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(0,210,255,.24);
+  border-radius: 7px;
+  background: rgba(7,9,14,.96);
+  box-shadow: 0 16px 42px rgba(0,0,0,.48);
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.motion-hud-copy {
+  min-width: 0;
+}
+
+.motion-hud-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font: 9px var(--font-mono);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.motion-hud-status {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  font: 10px var(--font-mono);
+  font-weight: 700;
+  letter-spacing: .075em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.motion-progress-track {
+  width: 100%;
+  height: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: rgba(255,255,255,.12);
+}
+
+.motion-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transition: width 240ms ease;
+}
+
+.motion-hud-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.motion-counter {
+  color: var(--text-dim);
+  font: 9px var(--font-mono);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.motion-stop {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 4px;
+  color: var(--text);
+  background: rgba(255,255,255,.05);
+  font: 9px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.motion-stop:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+
+/* Floating copies of the actual portfolio elements. */
+.motion-fragment-shell {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.motion-fragment-shell > * {
+  pointer-events: none !important;
+}
+
+/* Cursors */
+.motion-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 26px;
+  height: 32px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.68));
+  will-change: transform, opacity;
+}
+
+.motion-cursor svg {
+  display: block;
+  width: 26px;
+  height: 32px;
+}
+
+.motion-cursor-label {
+  position: absolute;
+  top: 25px;
+  left: 19px;
+  padding: 4px 7px;
+  border-radius: 2px;
+  color: #071018;
+  background: var(--cursor-color);
+  font: 8px var(--font-mono);
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+
+.motion-cursor-ring {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--cursor-color);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .motion-hud {
+    width: calc(100% - 22px);
+    padding: 11px;
+    gap: 8px;
+  }
+
+  .motion-hud-kicker {
+    font-size: 8px;
+  }
+
+  .motion-hud-status {
+    font-size: 8px;
+  }
+
+  .motion-counter {
+    display: none;
+  }
+
+  .motion-stage-label {
+    top: 16px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-overlay,
+  .motion-cursor,
+  .motion-fragment-shell {
+    display: none !important;
+  }
+
+  body.motion-is-running > :not(.motion-overlay) {
+    visibility: visible !important;
+  }
+}
