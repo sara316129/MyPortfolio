@@ -3,24 +3,42 @@
  * =========================================================
  * SARANGA NUWAN HATHURUSINGHE — PORTFOLIO ENGINE
  * Design: Cinematic Editorial & Quantum Tech Blue
- * Features:
- *   - Navigation and responsive menu
- *   - Typewriter effect
- *   - Project filtering and search
- *   - Project details modal
- *   - Certificate filtering
- *   - Clipboard utilities
- *   - Contact email draft
- *   - Scroll reveal
- *   - Multi-cursor Motion Rebuild mode
+ * Features: Typewriter, Projects Filter & Modal,
+ *           Scroll Spy, Clipboard Utilities, Accessible Dialogs
  * =========================================================
  */
 
+/**
+ * Load the portfolio's focused hero and motion overrides.
+ * The original style.css remains intact.
+ */
+window.PORTFOLIO_MOTION_CSS_READY = new Promise(resolve => {
+  const existingStylesheet = document.getElementById("hero-motion-styles");
+
+  if (existingStylesheet) {
+    if (existingStylesheet.sheet) {
+      resolve();
+    } else {
+      existingStylesheet.addEventListener("load", resolve, { once: true });
+      existingStylesheet.addEventListener("error", resolve, { once: true });
+    }
+    return;
+  }
+
+  const stylesheet = document.createElement("link");
+  stylesheet.id = "hero-motion-styles";
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = "hero-motion.css";
+
+  stylesheet.addEventListener("load", resolve, { once: true });
+  stylesheet.addEventListener("error", resolve, { once: true });
+
+  document.head.appendChild(stylesheet);
+});
+
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* =======================================================
-     1. NAVBAR SCROLL EFFECT
-     ======================================================= */
+  // ─── 1. NAVBAR SCROLL EFFECT ─────────────────────────────
 
   const navbar = document.getElementById("navbar");
 
@@ -34,9 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
   handleScroll();
 
 
-  /* =======================================================
-     2. MOBILE NAVIGATION MENU
-     ======================================================= */
+  // ─── 2. MOBILE NAVIGATION MENU ───────────────────────────
 
   const navToggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
@@ -44,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (navToggle && navLinks) {
 
     navToggle.addEventListener("click", () => {
+
       const isOpen = navToggle.classList.toggle("open");
 
       navLinks.classList.toggle("open");
@@ -52,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "aria-expanded",
         isOpen ? "true" : "false"
       );
+
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
@@ -87,9 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =======================================================
-     3. TYPEWRITER EFFECT
-     ======================================================= */
+  // ─── 3. TYPEWRITER EFFECT ────────────────────────────────
 
   const typewriterEl =
     document.getElementById("typewriterText");
@@ -164,11 +180,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =======================================================
-     4. SCROLL SPY
-     ======================================================= */
+  // ─── 4. SCROLL SPY (ACTIVE NAV ANCHOR) ────────────────────
 
-  const sections = document.querySelectorAll("section[id]");
+  const sections =
+    document.querySelectorAll("section[id]");
 
   const navAnchors =
     document.querySelectorAll(".nav-links a");
@@ -184,40 +199,37 @@ document.addEventListener("DOMContentLoaded", () => {
       threshold: 0
     };
 
-    const navObserver = new IntersectionObserver(
-      entries => {
+    const navObserver = new IntersectionObserver(entries => {
 
-        entries.forEach(entry => {
+      entries.forEach(entry => {
 
-          if (entry.isIntersecting) {
+        if (entry.isIntersecting) {
 
-            const id =
-              entry.target.getAttribute("id");
+          const id =
+            entry.target.getAttribute("id");
 
-            navAnchors.forEach(anchor => {
+          navAnchors.forEach(anchor => {
 
-              const href =
-                anchor.getAttribute("href");
+            const href =
+              anchor.getAttribute("href");
 
-              if (href === `#${id}`) {
+            if (href === `#${id}`) {
 
-                anchor.classList.add("active");
+              anchor.classList.add("active");
 
-              } else {
+            } else {
 
-                anchor.classList.remove("active");
+              anchor.classList.remove("active");
 
-              }
+            }
 
-            });
+          });
 
-          }
+        }
 
-        });
+      });
 
-      },
-      observerOptions
-    );
+    }, observerOptions);
 
     sections.forEach(section => {
       navObserver.observe(section);
@@ -226,9 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =======================================================
-     5. PROJECT CATEGORY FILTER AND SEARCH
-     ======================================================= */
+  // ─── 5. PROJECT CATEGORY FILTER & SEARCH ─────────────────
 
   const projectFilterTabs =
     document.querySelectorAll(
@@ -335,9 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =======================================================
-     6. PROJECT DETAILS MODAL
-     ======================================================= */
+  // ─── 6. PROJECT DETAILS MODAL DIALOG ──────────────────────
 
   const projectModal =
     document.getElementById("projectModal");
@@ -397,7 +405,9 @@ document.addEventListener("DOMContentLoaded", () => {
         item => item.id === projectId
       );
 
-    if (!project) return;
+    if (!project || !projectModal) {
+      return;
+    }
 
     lastActiveElement = document.activeElement;
 
@@ -409,8 +419,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (modalCategory) {
+
       modalCategory.textContent =
         project.categoryLabel || "Selected Work";
+
     }
 
     if (modalTitle) {
@@ -453,14 +465,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (modalCaseStudyLink) {
-      modalCaseStudyLink.href =
-        project.detailUrl || "#";
+      modalCaseStudyLink.href = project.detailUrl || "#";
     }
 
-    if (projectModal) {
-      projectModal.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-    }
+    projectModal.classList.add("is-open");
+
+    document.body.style.overflow = "hidden";
 
     if (modalCloseBtn) {
       modalCloseBtn.focus();
@@ -470,7 +480,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function closeProjectModal() {
 
-    if (!projectModal) return;
+    if (!projectModal) {
+      return;
+    }
 
     projectModal.classList.remove("is-open");
 
@@ -501,23 +513,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (modalCloseBtn) {
-    modalCloseBtn.addEventListener(
-      "click",
-      closeProjectModal
-    );
+    modalCloseBtn.addEventListener("click", closeProjectModal);
   }
 
   if (modalBackdrop) {
-    modalBackdrop.addEventListener(
-      "click",
-      closeProjectModal
-    );
+    modalBackdrop.addEventListener("click", closeProjectModal);
   }
 
 
-  /* =======================================================
-     7. CERTIFICATE FILTER
-     ======================================================= */
+  // ─── 7. CERTIFICATE DOMAIN FILTER ────────────────────────
 
   const certFilterTabs =
     document.querySelectorAll(
@@ -577,9 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* =======================================================
-     8. CLIPBOARD UTILITIES AND TOAST NOTIFICATION
-     ======================================================= */
+  // ─── 8. CLIPBOARD UTILITIES & TOAST NOTIFICATION ─────────
 
   const toastContainer =
     document.getElementById("toastContainer");
@@ -623,11 +625,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const text =
         button.getAttribute("data-copy-text");
 
-      if (!text) return;
+      if (!text) {
+        return;
+      }
 
       if (!navigator.clipboard) {
+
         showToast(`Copy manually: ${text}`);
+
         return;
+
       }
 
       navigator.clipboard.writeText(text)
@@ -641,7 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         .catch(() => {
 
-          showToast(`Unable to copy automatically: ${text}`);
+          showToast(`Selected: ${text}`);
 
         });
 
@@ -650,9 +657,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* =======================================================
-     9. INTERACTIVE CONTACT FORM
-     ======================================================= */
+  // ─── 9. INTERACTIVE CONTACT FORM (MAILTO PREFILL) ────────
 
   const contactForm =
     document.getElementById("contactForm");
@@ -689,6 +694,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const recipient =
         (
           window.SITE_CONFIG &&
+          window.SITE_CONFIG.contact &&
           window.SITE_CONFIG.contact.email
         ) || "2022s19398@stu.cmb.ac.lk";
 
@@ -712,9 +718,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =======================================================
-     10. SMOOTH SCROLL FOR IN-PAGE ANCHORS
-     ======================================================= */
+  // ─── 10. SMOOTH SCROLL FOR IN-PAGE ANCHORS ───────────────
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
@@ -723,7 +727,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const targetId =
         this.getAttribute("href");
 
-      if (!targetId || targetId === "#") return;
+      if (!targetId || targetId === "#") {
+        return;
+      }
 
       const target =
         document.querySelector(targetId);
@@ -751,9 +757,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* =======================================================
-     11. SCROLL REVEAL OBSERVER
-     ======================================================= */
+  // ─── 11. SCROLL REVEAL OBSERVER ──────────────────────────
 
   const revealElements =
     document.querySelectorAll(".reveal-init");
@@ -763,25 +767,24 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.length > 0
   ) {
 
-    const revealObserver =
-      new IntersectionObserver(entries => {
+    const revealObserver = new IntersectionObserver(entries => {
 
-        entries.forEach(entry => {
+      entries.forEach(entry => {
 
-          if (entry.isIntersecting) {
+        if (entry.isIntersecting) {
 
-            entry.target.classList.add("is-revealed");
+          entry.target.classList.add("is-revealed");
 
-            revealObserver.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
 
-          }
+        }
 
-        });
-
-      }, {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px"
       });
+
+    }, {
+      threshold: 0.1,
+      rootMargin: "0px 0px -40px 0px"
+    });
 
     revealElements.forEach(element => {
       revealObserver.observe(element);
@@ -796,9 +799,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =======================================================
-     12. BACK TO TOP BUTTON
-     ======================================================= */
+  // ─── 12. BACK TO TOP BUTTON ──────────────────────────────
 
   const btnScrollTop =
     document.getElementById("btnScrollTop");
@@ -819,1125 +820,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* =======================================================
-     13. AUTOMATIC PORTFOLIO UI CLEANUP
-     ======================================================= */
-
-  // Change the long logo to SNH without editing index.html.
-
-  const navLogo =
-    document.querySelector(".nav-logo");
-
-  if (navLogo) {
-
-    const logoText = Array.from(navLogo.childNodes).find(
-      node => node.nodeType === Node.TEXT_NODE
-    );
-
-    if (logoText) {
-      logoText.textContent = "SNH";
-    } else {
-      navLogo.insertBefore(
-        document.createTextNode("SNH"),
-        navLogo.firstChild
-      );
-    }
-
-  }
-
-
-  // Remove numbers from navigation labels.
-
-  document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.textContent =
-      link.textContent.replace(/^\s*\d+\s*/, "").trim();
-
-  });
-
-
-  // Remove handwritten parenthetical labels.
+  // ─── 13. REMOVE THE IMAGE CAPTION AND DECORATIVE OUTLINE ──
 
   document.querySelectorAll(
-    ".hero-note, .section-handwritten"
-  ).forEach(note => {
-    note.remove();
+    ".portrait-badge, .portrait-accent-border, .hero-note, .section-handwritten"
+  ).forEach(element => {
+    element.remove();
   });
 
 
-  // Set the portrait's actual 4:3 source dimensions.
+  // ─── 14. LOAD THE INDEPENDENT MOTION ENGINE ──────────────
 
-  const portraitImage =
-    document.querySelector(".portrait-img");
+  const motionScript = document.createElement("script");
 
-  if (portraitImage) {
+  motionScript.src = "motion.js";
+  motionScript.async = true;
 
-    portraitImage.setAttribute("width", "1448");
-    portraitImage.setAttribute("height", "1086");
-
-  }
-
-
-  /* =======================================================
-     14. CREATE THE MOTION BUTTON
-     ======================================================= */
-
-  const navActions =
-    document.querySelector(".nav-actions");
-
-  let motionButton =
-    document.getElementById("motionToggle");
-
-  if (!motionButton && navActions) {
-
-    motionButton = document.createElement("button");
-
-    motionButton.type = "button";
-    motionButton.className = "btn-nav-motion";
-    motionButton.id = "motionToggle";
-
-    motionButton.setAttribute(
-      "aria-label",
-      "Play portfolio construction animation"
-    );
-
-    motionButton.setAttribute(
-      "aria-pressed",
-      "false"
-    );
-
-    motionButton.title =
-      "Play portfolio construction animation";
-
-    motionButton.innerHTML = `
-      <svg width="15" height="15"
-           viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="1.9"
-           stroke-linecap="round"
-           stroke-linejoin="round"
-           aria-hidden="true">
-        <path d="M4 19 9 5l3.2 7.1L19 9l-5 10-2.1-5.1L4 19Z" />
-        <path d="m16 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z" />
-      </svg>
-      <span>Motion</span>
-    `;
-
-    navActions.insertBefore(
-      motionButton,
-      navActions.firstChild
-    );
-
-  }
-
-
-  /* =======================================================
-     15. MOTION REBUILD MODE
-     ======================================================= */
-
-  // Rebuild the real website elements in place.
-  // This feature only runs when the user clicks Motion.
-
-  let motionRunning = false;
-  let motionCancelled = false;
-  let motionOverlay = null;
-  let originalMotionScroll = 0;
-
-  const motionAnimations = new Set();
-
-  const motionColors = [
-    "#00d2ff",
-    "#a78bfa",
-    "#ffb86b",
-    "#7ee787",
-    "#ff7aa8",
-    "#8ab4ff"
-  ];
-
-  const motionLabels = [
-    "LAYOUT",
-    "IDENTITY",
-    "VISUALS",
-    "CONTENT",
-    "INTERFACE",
-    "DETAILS"
-  ];
-
-
-  /* -------------------------------------------------------
-     BUILD STAGES
-     ------------------------------------------------------- */
-
-  const motionStages = [
-
-    {
-      label: "NAVIGATION / STRUCTURE",
-      anchor: document.querySelector(".navbar"),
-      selectors: [
-        ".nav-brand",
-        ".nav-links li",
-        ".nav-actions > a"
-      ]
-    },
-
-    {
-      label: "HERO / PERSONAL IDENTITY",
-      anchor: document.getElementById("home"),
-      selectors: [
-        ".hero-eyebrow",
-        ".hero-headline",
-        ".hero-typewriter-wrap",
-        ".hero-bio",
-        ".hero-metrics-grid",
-        ".hero-ctas",
-        ".hero-portrait-wrap"
-      ]
-    },
-
-    {
-      label: "ABOUT / RESEARCH INTERESTS",
-      anchor: document.getElementById("about"),
-      selectors: [
-        ".about .section-header",
-        ".about-narrative > p",
-        ".about-focus-grid .focus-card",
-        ".media-highlight-card"
-      ]
-    },
-
-    {
-      label: "PROJECTS / SELECTED WORK",
-      anchor: document.getElementById("projects"),
-      selectors: [
-        ".projects .section-header",
-        ".projects-controls",
-        ".projects .project-card"
-      ]
-    },
-
-    {
-      label: "SKILLS / TECHNICAL TOOLKIT",
-      anchor: document.getElementById("skills"),
-      selectors: [
-        ".skills .section-header",
-        ".marquee-strip",
-        ".skill-cat-card"
-      ]
-    },
-
-    {
-      label: "CREDENTIALS / CERTIFICATES",
-      anchor: document.getElementById("certificates"),
-      selectors: [
-        ".certificates .section-header",
-        ".cert-filter-row",
-        ".cert-card"
-      ]
-    },
-
-    {
-      label: "ACADEMICS / EDUCATION",
-      anchor: document.getElementById("education"),
-      selectors: [
-        ".education .section-header",
-        ".edu-card"
-      ]
-    },
-
-    {
-      label: "CONTACT / FINAL DETAILS",
-      anchor: document.getElementById("contact"),
-      selectors: [
-        ".contact .section-header",
-        ".contact-layout"
-      ]
-    },
-
-    {
-      label: "FOOTER / FINAL ASSEMBLY",
-      anchor: document.querySelector(".footer"),
-      selectors: [
-        ".footer-inner"
-      ]
-    }
-
-  ];
-
-
-  /* -------------------------------------------------------
-     SMALL WAIT HELPER
-     ------------------------------------------------------- */
-
-  function motionWait(milliseconds) {
-
-    return new Promise(resolve => {
-      window.setTimeout(resolve, milliseconds);
-    });
-
-  }
-
-
-  /* -------------------------------------------------------
-     CREATE THE MOTION OVERLAY
-     ------------------------------------------------------- */
-
-  function createMotionOverlay() {
-
-    const overlay =
-      document.createElement("div");
-
-    overlay.className = "motion-overlay";
-
-    overlay.setAttribute("role", "status");
-    overlay.setAttribute("aria-live", "polite");
-
-    overlay.innerHTML = `
-      <div class="motion-boundary" aria-hidden="true"></div>
-
-      <div class="motion-hud">
-
-        <div class="motion-hud-copy">
-
-          <span class="motion-hud-kicker">
-            PORTFOLIO RECONSTRUCTION / LIVE
-          </span>
-
-          <strong
-            class="motion-hud-status"
-            id="motionStatus"
-          >
-            INITIALIZING PAGE ELEMENTS
-          </strong>
-
-          <div class="motion-progress-track">
-            <div
-              class="motion-progress-fill"
-              id="motionProgress"
-            ></div>
-          </div>
-
-        </div>
-
-        <div class="motion-hud-side">
-
-          <span class="motion-counter" id="motionCounter">
-            00 / 09
-          </span>
-
-          <button
-            type="button"
-            class="motion-stop"
-            id="motionStop"
-          >
-            Stop
-          </button>
-
-        </div>
-
-      </div>
-    `;
-
-    document.body.appendChild(overlay);
-
-
-    // Create six independent cursor pointers.
-
-    motionColors.forEach((color, index) => {
-
-      const cursor =
-        document.createElement("div");
-
-      cursor.className = "motion-cursor";
-
-      cursor.style.setProperty(
-        "--cursor-color",
-        color
-      );
-
-      cursor.innerHTML = `
-        <svg viewBox="0 0 24 30" aria-hidden="true">
-
-          <path
-            d="M2 1.5v23l6.1-6.1 4.2 9 3.2-1.5-4.2-8.8h8.3L2 1.5z"
-            fill="${color}"
-            stroke="#071018"
-            stroke-width="1.2"
-            stroke-linejoin="round"
-          />
-
-        </svg>
-
-        <span class="motion-cursor-label">
-          ${motionLabels[index]}
-        </span>
-
-        <i class="motion-cursor-ring"></i>
-      `;
-
-      overlay.appendChild(cursor);
-
-    });
-
-
-    const stopButton =
-      overlay.querySelector("#motionStop");
-
-    stopButton.addEventListener(
-      "click",
-      stopMotionBuild
-    );
-
-    return overlay;
-
-  }
-
-
-  /* -------------------------------------------------------
-     UPDATE PROGRESS AND STATUS
-     ------------------------------------------------------- */
-
-  function setMotionStatus(label, index) {
-
-    const status =
-      document.getElementById("motionStatus");
-
-    const counter =
-      document.getElementById("motionCounter");
-
-    const progress =
-      document.getElementById("motionProgress");
-
-    if (status) {
-      status.textContent = label;
-    }
-
-    if (counter) {
-
-      counter.textContent =
-        `${String(index + 1).padStart(2, "0")} / ${String(motionStages.length).padStart(2, "0")}`;
-
-    }
-
-    if (progress) {
-
-      progress.style.width =
-        `${((index + 1) / motionStages.length) * 100}%`;
-
-    }
-
-  }
-
-
-  /* -------------------------------------------------------
-     GET THE REAL PAGE ELEMENTS FOR EACH STAGE
-     ------------------------------------------------------- */
-
-  function getMotionTargets(stage) {
-
-    const targets = [];
-
-    stage.selectors.forEach(selector => {
-
-      document.querySelectorAll(selector).forEach(element => {
-
-        if (
-          !targets.includes(element) &&
-          !element.closest(".project-modal")
-        ) {
-
-          targets.push(element);
-
-        }
-
-      });
-
-    });
-
-    return targets;
-
-  }
-
-
-  /* -------------------------------------------------------
-     HIDE ALL MOTION TARGETS BEFORE RECONSTRUCTION
-     ------------------------------------------------------- */
-
-  function setMotionPending() {
-
-    const allTargets = [];
-
-    motionStages.forEach(stage => {
-
-      getMotionTargets(stage).forEach(element => {
-
-        if (!allTargets.includes(element)) {
-          allTargets.push(element);
-        }
-
-      });
-
-    });
-
-    allTargets.forEach(element => {
-
-      element.classList.add("motion-pending");
-
-      element.classList.remove("motion-built");
-
-    });
-
-    return allTargets;
-
-  }
-
-
-  /* -------------------------------------------------------
-     MOVE A CURSOR TO AN ELEMENT
-     ------------------------------------------------------- */
-
-  function moveMotionCursor(
-    cursor,
-    x,
-    y,
-    startX,
-    startY,
-    delay = 0
-  ) {
-
-    const animation = cursor.animate(
-
-      [
-        {
-          transform:
-            `translate3d(${startX}px, ${startY}px, 0) rotate(-9deg)`,
-          opacity: 0
-        },
-
-        {
-          transform:
-            `translate3d(${(startX + x) / 2}px, ${(startY + y) / 2 - 38}px, 0) rotate(5deg)`,
-          opacity: 1,
-          offset: 0.62
-        },
-
-        {
-          transform:
-            `translate3d(${x}px, ${y}px, 0) rotate(0deg)`,
-          opacity: 1
-        }
-
-      ],
-
-      {
-        duration: 620,
-        delay: delay,
-        easing: "cubic-bezier(.22, 1, .36, 1)",
-        fill: "forwards"
-      }
-
-    );
-
-    motionAnimations.add(animation);
-
-    return animation.finished
-      .catch(() => undefined)
-      .finally(() => {
-        motionAnimations.delete(animation);
-      });
-
-  }
-
-
-  /* -------------------------------------------------------
-     REVEAL ONE REAL WEBSITE ELEMENT
-     ------------------------------------------------------- */
-
-  async function assembleMotionTarget(
-    target,
-    cursor,
-    cursorIndex,
-    itemIndex,
-    boundary
-  ) {
-
-    if (motionCancelled || !target.isConnected) {
-      return;
-    }
-
-    const rect =
-      target.getBoundingClientRect();
-
-    const boundaryRect =
-      boundary.getBoundingClientRect();
-
-    const padding = 16;
-
-    const destinationX = Math.max(
-      boundaryRect.left + padding,
-      Math.min(
-        boundaryRect.right - padding - 18,
-        rect.left + Math.min(rect.width * 0.5, 220)
-      )
-    );
-
-    const destinationY = Math.max(
-      18,
-      Math.min(
-        window.innerHeight - 80,
-        rect.top + Math.min(rect.height * 0.5, 80)
-      )
-    );
-
-    const startX =
-      cursorIndex % 2 === 0
-        ? boundaryRect.left + 12
-        : boundaryRect.right - 38;
-
-    const startY =
-      cursorIndex % 3 === 0
-        ? 18
-        : window.innerHeight - 105;
-
-
-    // Move cursor to the selected element.
-
-    await moveMotionCursor(
-      cursor,
-      destinationX,
-      destinationY,
-      startX,
-      startY,
-      itemIndex * 55
-    );
-
-    if (motionCancelled) {
-      return;
-    }
-
-
-    // Create a click ring.
-
-    const ring =
-      cursor.querySelector(".motion-cursor-ring");
-
-    if (ring) {
-
-      const ringAnimation = ring.animate(
-
-        [
-          {
-            opacity: 0.95,
-            transform: "scale(.35)"
-          },
-          {
-            opacity: 0,
-            transform: "scale(3.8)"
-          }
-        ],
-
-        {
-          duration: 380,
-          easing: "ease-out"
-        }
-
-      );
-
-      motionAnimations.add(ringAnimation);
-
-      ringAnimation.finished
-        .catch(() => undefined)
-        .finally(() => {
-          motionAnimations.delete(ringAnimation);
-        });
-
-    }
-
-
-    // Reveal the actual website element.
-
-    target.classList.remove("motion-pending");
-    target.classList.add("motion-built");
-
-    if (target.classList.contains("reveal-init")) {
-      target.classList.add("is-revealed");
-    }
-
-
-    // Animate the element into its original location.
-
-    const fromX =
-      cursorIndex % 2 === 0 ? 28 : -28;
-
-    const targetAnimation = target.animate(
-
-      [
-        {
-          opacity: 0,
-          transform:
-            `translate3d(${fromX}px, 22px, 0) scale(.985)`,
-          filter: "blur(5px)",
-          clipPath: "inset(0 0 0 100%)"
-        },
-
-        {
-          opacity: 1,
-          transform: "translate3d(0, 0, 0) scale(1)",
-          filter: "blur(0)",
-          clipPath: "inset(0 0 0 0)"
-        }
-
-      ],
-
-      {
-        duration: 520,
-        easing: "cubic-bezier(.22, 1, .36, 1)",
-        fill: "both"
-      }
-
-    );
-
-    motionAnimations.add(targetAnimation);
-
-    await targetAnimation.finished.catch(() => undefined);
-
-    targetAnimation.cancel();
-
-    motionAnimations.delete(targetAnimation);
-
-  }
-
-
-  /* -------------------------------------------------------
-     CLEANUP
-     ------------------------------------------------------- */
-
-  function clearMotionState(restoreScroll) {
-
-    // Cancel unfinished pointer and element animations.
-
-    motionAnimations.forEach(animation => {
-      animation.cancel();
-    });
-
-    motionAnimations.clear();
-
-
-    // Make sure no website elements remain hidden.
-
-    document.querySelectorAll(
-      ".motion-pending, .motion-built"
-    ).forEach(element => {
-
-      element.classList.remove(
-        "motion-pending",
-        "motion-built"
-      );
-
-      if (element.classList.contains("reveal-init")) {
-        element.classList.add("is-revealed");
-      }
-
-    });
-
-
-    // Remove the animation overlay.
-
-    if (motionOverlay) {
-
-      const overlayToRemove = motionOverlay;
-
-      motionOverlay = null;
-
-      overlayToRemove.classList.remove("is-visible");
-
-      window.setTimeout(() => {
-        overlayToRemove.remove();
-      }, 430);
-
-    }
-
-
-    document.body.classList.remove("motion-is-running");
-
-    motionRunning = false;
-
-
-    // Restore the Motion button.
-
-    if (motionButton) {
-
-      motionButton.setAttribute(
-        "aria-pressed",
-        "false"
-      );
-
-      motionButton.innerHTML = `
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.9"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M4 19 9 5l3.2 7.1L19 9l-5 10-2.1-5.1L4 19Z" />
-          <path d="m16 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z" />
-        </svg>
-
-        <span>Motion</span>
-      `;
-
-    }
-
-
-    // Return to the user's original scroll position.
-
-    if (restoreScroll) {
-
-      window.setTimeout(() => {
-
-        window.scrollTo({
-          top: originalMotionScroll,
-          behavior: "smooth"
-        });
-
-      }, 80);
-
-    }
-
-  }
-
-
-  /* -------------------------------------------------------
-     STOP THE MOTION ANIMATION
-     ------------------------------------------------------- */
-
-  function stopMotionBuild() {
-
-    if (!motionRunning) {
-      return;
-    }
-
-    motionCancelled = true;
-
-    clearMotionState(true);
-
-  }
-
-
-  /* -------------------------------------------------------
-     START THE MOTION REBUILD
-     ------------------------------------------------------- */
-
-  async function startMotionBuild() {
-
-    if (motionRunning) {
-      return;
-    }
-
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-
-      showToast(
-        "Motion is disabled by your reduced-motion setting."
-      );
-
-      return;
-
-    }
-
-    motionRunning = true;
-    motionCancelled = false;
-
-    originalMotionScroll = window.scrollY;
-
-
-    // Hide page targets until their cursors reach them.
-
-    const allTargets = setMotionPending();
-
-
-    // Create the visual overlay and cursors.
-
-    motionOverlay = createMotionOverlay();
-
-    const boundary =
-      motionOverlay.querySelector(".motion-boundary");
-
-    const cursors =
-      Array.from(
-        motionOverlay.querySelectorAll(".motion-cursor")
-      );
-
-
-    document.body.classList.add("motion-is-running");
-
-
-    if (motionButton) {
-
-      motionButton.setAttribute(
-        "aria-pressed",
-        "true"
-      );
-
-      motionButton.innerHTML =
-        "<span>Running...</span>";
-
-    }
-
-
-    requestAnimationFrame(() => {
-
-      if (motionOverlay) {
-        motionOverlay.classList.add("is-visible");
-      }
-
-    });
-
-
-    await motionWait(350);
-
-    if (motionCancelled) {
-      return;
-    }
-
-
-    // Start at the top and reconstruct the real page.
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-    await motionWait(520);
-
-    if (motionCancelled) {
-      return;
-    }
-
-
-    // Process each page section in order.
-
-    for (
-      let stageIndex = 0;
-      stageIndex < motionStages.length;
-      stageIndex++
-    ) {
-
-      if (motionCancelled) {
-        break;
-      }
-
-      const stage =
-        motionStages[stageIndex];
-
-      setMotionStatus(
-        stage.label,
-        stageIndex
-      );
-
-
-      // Scroll to the relevant section.
-
-      if (stage.anchor && stageIndex > 0) {
-
-        const y =
-          stage.anchor.getBoundingClientRect().top +
-          window.scrollY -
-          92;
-
-        window.scrollTo({
-          top: Math.max(0, y),
-          behavior: "smooth"
-        });
-
-        await motionWait(540);
-
-        if (motionCancelled) {
-          break;
-        }
-
-      }
-
-
-      const targets =
-        getMotionTargets(stage).filter(element =>
-          element.classList.contains("motion-pending")
-        );
-
-
-      // Four cursors work together for each group of elements.
-
-      for (
-        let batchStart = 0;
-        batchStart < targets.length;
-        batchStart += 4
-      ) {
-
-        if (motionCancelled) {
-          break;
-        }
-
-        const batch =
-          targets.slice(batchStart, batchStart + 4);
-
-        const jobs = batch.map((target, index) => {
-
-          const cursorIndex =
-            (batchStart + index + stageIndex) %
-            cursors.length;
-
-          return assembleMotionTarget(
-            target,
-            cursors[cursorIndex],
-            cursorIndex,
-            index,
-            boundary
-          );
-
-        });
-
-        await Promise.all(jobs);
-
-      }
-
-      await motionWait(130);
-
-      if (motionCancelled) {
-        break;
-      }
-
-    }
-
-
-    if (motionCancelled) {
-      return;
-    }
-
-
-    // Final completion status.
-
-    setMotionStatus(
-      "PORTFOLIO RECONSTRUCTION COMPLETE",
-      motionStages.length - 1
-    );
-
-
-    // Fade out all cursors.
-
-    cursors.forEach(cursor => {
-
-      const fade = cursor.animate(
-        [
-          { opacity: 1 },
-          { opacity: 0 }
-        ],
-        {
-          duration: 250,
-          fill: "forwards"
-        }
-      );
-
-      motionAnimations.add(fade);
-
-      fade.finished
-        .catch(() => undefined)
-        .finally(() => {
-          motionAnimations.delete(fade);
-        });
-
-    });
-
-
-    await motionWait(520);
-
-    if (motionCancelled) {
-      return;
-    }
-
-
-    // Ensure every real page target is visible after the overlay is removed.
-
-    allTargets.forEach(element => {
-
-      element.classList.remove("motion-pending");
-
-      element.classList.add("motion-built");
-
-      if (element.classList.contains("reveal-init")) {
-        element.classList.add("is-revealed");
-      }
-
-    });
-
-
-    clearMotionState(true);
-
-  }
-
-
-  /* -------------------------------------------------------
-     MOTION BUTTON EVENT
-     ------------------------------------------------------- */
-
-  if (motionButton) {
-
-    motionButton.addEventListener("click", () => {
-
-      if (motionRunning) {
-
-        stopMotionBuild();
-
-      } else {
-
-        startMotionBuild();
-
-      }
-
-    });
-
-  }
-
-
-  /* -------------------------------------------------------
-     ESC KEY: STOP MOTION / CLOSE MODAL / CLOSE MENU
-     ------------------------------------------------------- */
-
-  document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape" && motionRunning) {
-      stopMotionBuild();
-    }
-
-    if (
-      event.key === "Escape" &&
-      projectModal &&
-      projectModal.classList.contains("is-open")
-    ) {
-      closeProjectModal();
-    }
-
-    if (
-      event.key === "Escape" &&
-      navLinks &&
-      navLinks.classList.contains("open")
-    ) {
-
-      navToggle.classList.remove("open");
-      navLinks.classList.remove("open");
-
-      navToggle.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-
-    }
-
-  });
+  document.body.appendChild(motionScript);
 
 });
