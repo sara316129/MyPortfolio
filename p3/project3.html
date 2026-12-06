@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,28 +7,67 @@
   <title>Motion Graphics — After Effects · Saranga Nuwan</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="project.css" />
+  <link rel="stylesheet" href="../project-layout.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav class="navbar scrolled" id="navbar">
-    <a href="index.html" class="nav-logo">SNH<span class="dot">.</span></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="../index.html#home">Home</a></li>
-      <li><a href="../index.html#about">About</a></li>
-      <li><a href="../index.html#skills">Skills</a></li>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#certificates">Certificates</a></li>
-      <li><a href="../index.html#education">Education</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-  </nav>
+  <!-- STANDARD PORTFOLIO NAVIGATION -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+
+      <a href="../index.html#home" class="nav-brand" aria-label="SNH Homepage">
+        <span class="nav-logo">SNH<span class="dot">.</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../index.html#home">Home</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#projects" class="active">Work</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#certificates">Credentials</a></li>
+          <li><a href="../index.html#education">Academics</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/sara316129/MyPortfolio"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-nav-github" title="View Source on GitHub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925-1.305 0-2.385.465-3.225 1.23-.3-.12-1.53-.54-3.18.12 0 0-.315 1.005 1.23 3.3-.27.96-.405 1.98-.405 3s.135 2.04.405 3c-1.56 2.295-1.23 3.3-1.23 3.3 1.65.66 2.88.24 3.18.12.84.765 1.905 1.23 3.225 1.23 4.605 0 5.625-2.805 5.925-5.475.375.435.81.81.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a href="../resume.pdf"
+           class="btn-nav-resume"
+           target="_blank"
+           download="Saranga_Nuwan_CV.pdf"
+           title="Download CV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>CV</span>
+        </a>
+
+        <button class="nav-toggle"
+                id="navToggle"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
 
   <!-- HERO -->
   <section class="proj-hero proj-hero-mg" style="position:relative; min-height:80vh; overflow:hidden; background:#0a0b0f;">
@@ -50,7 +90,7 @@
         <a href="../index.html#projects">← Back to Projects</a>
       </div>
       <div class="proj-hero-content">
-        
+
         <h1 class="proj-title">Motion Graphics<br/><span class="proj-title-accent">Reel</span></h1>
         <p class="proj-subtitle">A collection of motion graphics and animated advertisements built in Adobe After Effects - spanning product ads, neon circuit animations, countdown timers, and cinematic story sequences.</p>
         <div class="proj-tools-row">
@@ -111,11 +151,9 @@
         <div class="mg-screenshots">
           <div class="mg-shot-main">
             <img src="shoe.jpg" alt="Nike Shoe Ad — Elevate your look" loading="lazy" />
-            
           </div>
           <div class="mg-shot-main">
             <img src="cap.jpg" alt="Nike Cap Ad — Trendy designs" loading="lazy" />
-            
           </div>
         </div>
         <div class="mg-project-details">
@@ -175,7 +213,6 @@
         <div class="mg-screenshots">
           <div class="mg-shot-main">
             <img src="circuit lines.jpg" alt="Neon Circuit Lines Animation" loading="lazy" />
-            
           </div>
         </div>
       </div>
@@ -193,7 +230,6 @@
         <div class="mg-screenshots">
           <div class="mg-shot-main">
             <img src="countdown.jpg" alt="Countdown Timer Animation" loading="lazy" />
-            
           </div>
         </div>
         <div class="mg-project-details">
@@ -254,11 +290,9 @@
         <div class="mg-screenshots">
           <div class="mg-shot-main">
             <img src="food1.jpg" alt="Burger Small Ad Scene" loading="lazy" />
-            
           </div>
           <div class="mg-shot-main" style="margin-top:16px;">
             <img src="food2.jpg" alt="Burger Large Ad Scene" loading="lazy" />
-            
           </div>
         </div>
       </div>
@@ -276,7 +310,6 @@
         <div class="mg-screenshots">
           <div class="mg-shot-main">
             <img src="story.jpg" alt="Cinematic Story Animation" loading="lazy" />
-            
           </div>
         </div>
         <div class="mg-project-details">
@@ -372,15 +405,31 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
         Back to Projects
       </a>
-      <a href="index.html#contact" class="contact-proj-btn">Let's Talk About This Project →</a>
+      <a href="../index.html#contact" class="contact-proj-btn">Let's Talk About This Project →</a>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- STANDARD PORTFOLIO FOOTER -->
   <footer class="footer">
     <div class="container">
-      <p>2026 Saranga Nuwan Hathurusinghe </p>
-      <p class="footer-sub">ⓒ All Rights Reserved</p>
+      <div class="footer-inner">
+
+        <div class="footer-brand-area">
+          <p class="footer-brand">SNH<span class="dot">.</span></p>
+          <p class="footer-copy">&copy; 2026 All rights reserved.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="../index.html#home">Home</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#projects">Work</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#contact">Contact</a>
+          <a href="../resume.pdf" target="_blank" download="Saranga_Nuwan_CV.pdf">Download CV</a>
+          <a href="#navbar">Back to Top &uarr;</a>
+        </div>
+
+      </div>
     </div>
   </footer>
 
