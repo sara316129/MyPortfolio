@@ -1,4 +1,3 @@
-
 /**
  * =========================================================
  * SARANGA NUWAN HATHURUSINGHE — PORTFOLIO ENGINE
@@ -7,34 +6,6 @@
  *           Scroll Spy, Clipboard Utilities, Accessible Dialogs
  * =========================================================
  */
-
-/**
- * Load the portfolio's focused hero and motion overrides.
- * The original style.css remains intact.
- */
-window.PORTFOLIO_MOTION_CSS_READY = new Promise(resolve => {
-  const existingStylesheet = document.getElementById("hero-motion-styles");
-
-  if (existingStylesheet) {
-    if (existingStylesheet.sheet) {
-      resolve();
-    } else {
-      existingStylesheet.addEventListener("load", resolve, { once: true });
-      existingStylesheet.addEventListener("error", resolve, { once: true });
-    }
-    return;
-  }
-
-  const stylesheet = document.createElement("link");
-  stylesheet.id = "hero-motion-styles";
-  stylesheet.rel = "stylesheet";
-  stylesheet.href = "hero-motion.css";
-
-  stylesheet.addEventListener("load", resolve, { once: true });
-  stylesheet.addEventListener("error", resolve, { once: true });
-
-  document.head.appendChild(stylesheet);
-});
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -111,12 +82,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("typewriterText");
 
   const fallbackRoles = [
-    "Quantum Computing & Matrix Algorithms",
-    "Data Analytics & Power BI Modeling",
-    "Deep Learning & Survival Prognosis",
-    "Monte Carlo 3D Simulation",
-    "Cinematic Motion Graphics & Video Editing",
-    "Quantitative Forex Modeling"
+    "Quantum Computing",
+    "Deep Learning"
   ];
 
   const roles =
@@ -303,7 +270,9 @@ document.addEventListener("DOMContentLoaded", () => {
         card.style.transform = "translateY(12px)";
 
         setTimeout(() => {
+
           card.style.display = "none";
+
         }, 250);
 
       }
@@ -411,12 +380,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     lastActiveElement = document.activeElement;
 
+
+    // Fill modal media.
+
     if (modalMedia) {
 
       modalMedia.src = project.coverImage || "";
       modalMedia.alt = project.title;
 
     }
+
+
+    // Fill modal details.
 
     if (modalCategory) {
 
@@ -441,6 +416,9 @@ document.addEventListener("DOMContentLoaded", () => {
       modalMetrics.textContent = project.metrics || "";
     }
 
+
+    // Fill technology tags.
+
     if (modalTools) {
 
       modalTools.innerHTML = (project.tools || [])
@@ -448,6 +426,9 @@ document.addEventListener("DOMContentLoaded", () => {
         .join("");
 
     }
+
+
+    // Fill case study sections.
 
     if (modalChallenge && project.caseStudy) {
       modalChallenge.textContent =
@@ -464,9 +445,18 @@ document.addEventListener("DOMContentLoaded", () => {
         project.caseStudy.results || "";
     }
 
+
+    // Set project page link.
+
     if (modalCaseStudyLink) {
-      modalCaseStudyLink.href = project.detailUrl || "#";
+
+      modalCaseStudyLink.href =
+        project.detailUrl || "#";
+
     }
+
+
+    // Show modal.
 
     projectModal.classList.add("is-open");
 
@@ -477,6 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
   }
+
 
   function closeProjectModal() {
 
@@ -492,10 +483,15 @@ document.addEventListener("DOMContentLoaded", () => {
       lastActiveElement &&
       typeof lastActiveElement.focus === "function"
     ) {
+
       lastActiveElement.focus();
+
     }
 
   }
+
+
+  // Attach quick-view buttons.
 
   document.querySelectorAll("[data-open-modal]").forEach(button => {
 
@@ -569,7 +565,9 @@ document.addEventListener("DOMContentLoaded", () => {
           card.style.transform = "translateY(12px)";
 
           setTimeout(() => {
+
             card.style.display = "none";
+
           }, 250);
 
         }
@@ -589,11 +587,15 @@ document.addEventListener("DOMContentLoaded", () => {
   function showToast(message) {
 
     if (!toastContainer) {
+
       alert(message);
+
       return;
+
     }
 
-    const toast = document.createElement("div");
+    const toast =
+      document.createElement("div");
 
     toast.className = "toast";
     toast.textContent = message;
@@ -615,6 +617,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3000);
 
   }
+
+
+  // Copy buttons.
 
   document.querySelectorAll("[data-copy-text]").forEach(button => {
 
@@ -657,7 +662,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // ─── 9. INTERACTIVE CONTACT FORM (MAILTO PREFILL) ────────
+  // ─── 9. CONTACT FORM (MAILTO PREFILL) ────────────────────
 
   const contactForm =
     document.getElementById("contactForm");
@@ -694,7 +699,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const recipient =
         (
           window.SITE_CONFIG &&
-          window.SITE_CONFIG.contact &&
           window.SITE_CONFIG.contact.email
         ) || "2022s19398@stu.cmb.ac.lk";
 
@@ -767,24 +771,25 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.length > 0
   ) {
 
-    const revealObserver = new IntersectionObserver(entries => {
+    const revealObserver =
+      new IntersectionObserver(entries => {
 
-      entries.forEach(entry => {
+        entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
+          if (entry.isIntersecting) {
 
-          entry.target.classList.add("is-revealed");
+            entry.target.classList.add("is-revealed");
 
-          revealObserver.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
 
-        }
+          }
 
+        });
+
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -40px 0px"
       });
-
-    }, {
-      threshold: 0.1,
-      rootMargin: "0px 0px -40px 0px"
-    });
 
     revealElements.forEach(element => {
       revealObserver.observe(element);
@@ -818,24 +823,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   }
-
-
-  // ─── 13. REMOVE THE IMAGE CAPTION AND DECORATIVE OUTLINE ──
-
-  document.querySelectorAll(
-    ".portrait-badge, .portrait-accent-border, .hero-note, .section-handwritten"
-  ).forEach(element => {
-    element.remove();
-  });
-
-
-  // ─── 14. LOAD THE INDEPENDENT MOTION ENGINE ──────────────
-
-  const motionScript = document.createElement("script");
-
-  motionScript.src = "motion.js";
-  motionScript.async = true;
-
-  document.body.appendChild(motionScript);
 
 });
