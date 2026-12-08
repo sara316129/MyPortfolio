@@ -53,8 +53,14 @@ const SITE_CONFIG = {
   // Typewriter: only the two requested roles.
   typewriterRoles: [
     "Quantum Computing",
-    "Deep Learning"
-  ],
+    "Deep Learning",
+    "Machine Learning",
+    "Data Analysis",
+    "Data Visualization",
+    "Forex Trading",
+    "Financial Market Analysis",
+    "Motion Graphics"
+],
 
 
   contact: {
