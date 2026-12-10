@@ -1,0 +1,114 @@
+
+/* =========================================================
+   HIGHLIGHTS GALLERY
+   Responsive masonry layout, scroll reveal and hover motion
+   ========================================================= */
+
+.highlights {
+  overflow: hidden;
+}
+
+.highlights-grid {
+  columns: 4 220px;
+  column-gap: 16px;
+  width: 100%;
+  margin-top: 34px;
+}
+
+.highlight-item {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0 0 16px;
+  overflow: hidden;
+  break-inside: avoid;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  text-decoration: none;
+  isolation: isolate;
+  transition:
+    border-color 0.35s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth),
+    transform 0.35s var(--ease-smooth);
+}
+
+.highlight-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transform: scale(1);
+  transition:
+    transform 0.7s var(--ease-smooth),
+    filter 0.7s var(--ease-smooth);
+}
+
+.highlight-item:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32),
+              0 0 18px var(--accent-glow);
+  transform: translateY(-3px);
+}
+
+.highlight-item:hover img {
+  transform: scale(1.045);
+}
+
+.highlight-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Subtle stagger between image cards */
+.highlights-grid .highlight-item:nth-child(3n + 2) {
+  transition-delay: 0.08s;
+}
+
+.highlights-grid .highlight-item:nth-child(3n) {
+  transition-delay: 0.15s;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .highlights-grid {
+    columns: 3 190px;
+    column-gap: 14px;
+  }
+
+  .highlight-item {
+    margin-bottom: 14px;
+  }
+}
+
+/* Mobile: two columns, original photo proportions preserved */
+@media (max-width: 600px) {
+  .highlights-grid {
+    columns: 2;
+    column-gap: 10px;
+    margin-top: 24px;
+  }
+
+  .highlight-item {
+    margin-bottom: 10px;
+    border-radius: var(--r-sm);
+  }
+
+  .highlights-grid .highlight-item {
+    transition-delay: 0s;
+  }
+}
+
+/* Accessibility: respect the visitor's reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  .highlight-item,
+  .highlight-item img {
+    transition: none !important;
+  }
+
+  .highlight-item:hover,
+  .highlight-item:hover img {
+    transform: none;
+  }
+}
